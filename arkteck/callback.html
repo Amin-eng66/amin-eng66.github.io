@@ -5,9 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signed in - Arkteck</title>
 <style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1e293b}</style>
+<script>
+  // Forwards TikTok's sign-in result (code, state or error) to the Arkteck app running on this computer.
+  (function () {
+    var target = 'http://127.0.0.1:3000/connect/tiktok/callback';
+    var q = window.location.search;
+    if (/[?&](code|error)=/.test(q)) {
+      window.location.replace(target + q);
+    }
+  })();
+</script>
 </head>
 <body>
 <h1>Arkteck</h1>
-<p>TikTok sign-in complete. You can close this page and return to Arkteck.</p>
+<p id="msg">Finishing TikTok sign-in... If nothing happens, make sure the Arkteck app is running on this computer, then try again.</p>
+<noscript><p>JavaScript is needed to finish signing in.</p></noscript>
 </body>
 </html>
